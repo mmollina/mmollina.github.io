@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marcelo Mollinari, PhD · Quantitative Genetics, Plant Breeding &amp; Scientific Software</title>
+    <meta name="description" content="Marcelo Mollinari is a quantitative geneticist at AbacusBio working on statistical methods, plant breeding, and open-source scientific software, including MAPpoly, MAPpoly2, OneMap, and VIEWpoly.">
+    <meta name="author" content="Marcelo Mollinari">
+    <link rel="canonical" href="https://marcelomollinari.com/">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#a23b2a">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Marcelo Mollinari">
+    <meta property="og:title" content="Marcelo Mollinari, PhD · Quantitative Genetics &amp; Plant Breeding">
+    <meta property="og:description" content="Quantitative geneticist at AbacusBio. Statistical methodology, scientific software, and applications of quantitative genetics to complex breeding populations.">
+    <meta property="og:url" content="https://marcelomollinari.com/">
+    <meta property="og:image" content="https://marcelomollinari.com/images/profile.jpg">
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Portrait of Marcelo Mollinari">
+    <meta property="profile:first_name" content="Marcelo">
+    <meta property="profile:last_name" content="Mollinari">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Marcelo Mollinari, PhD · Quantitative Genetics &amp; Plant Breeding">
+    <meta name="twitter:description" content="Quantitative geneticist at AbacusBio. Statistical methodology, scientific software, and applications of quantitative genetics.">
+    <meta name="twitter:image" content="https://marcelomollinari.com/images/profile.jpg">
+
+    <!-- Set the theme before the first paint: a saved choice wins, otherwise follow the system. -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("theme"); } catch (e) { }
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
+    <link rel="icon" href="images/profile.jpg" type="image/jpeg">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=0dc11ff541">
+    <script type="module" src="script.js?v=e6ad5b524d"></script>
+    <script type="module" src="explorations.js?v=0a19f61e50"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marcelo Mollinari",
+        "honorificSuffix": "PhD",
+        "url": "https://marcelomollinari.com/",
+        "image": "https://marcelomollinari.com/images/profile.jpg",
+        "jobTitle": "Quantitative Geneticist / Consultant",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "AbacusBio",
+            "url": "https://www.abacusbio.com/"
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of São Paulo"
+        },
+        "knowsAbout": [
+            "Statistical and quantitative genetics",
+            "Genomic prediction and mixed models",
+            "Linkage analysis and haplotype phasing",
+            "QTL mapping",
+            "Polyploid genetics",
+            "R and C++ package development"
+        ],
+        "sameAs": [
+            "https://scholar.google.com/citations?user=oUaRf4oAAAAJ",
+            "https://github.com/mmollina",
+            "https://www.linkedin.com/in/mmollina"
+        ]
+    }
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="shell">
+        <!-- Navigation. On wide screens this is a side rail drawn as a linkage map of the page:
+             one tick per section, placed where the section sits, filled up to the reading position. -->
+        <header class="site-header">
+            <a class="brand" href="#top">Marcelo Mollinari</a>
+            <nav class="map" aria-label="Primary">
+                <span class="map-fill" aria-hidden="true"></span>
+                <ul>
+                    <li style="--i:0"><a href="#work">Work</a></li>
+                    <li style="--i:1" class="nav-rail"><a href="#explorations">Explorations</a></li>
+                    <li style="--i:2"><a href="#software">Software</a></li>
+                    <li style="--i:3"><a href="#publications">Publications</a></li>
+                    <li style="--i:4"><a href="#about">About</a></li>
+                    <li style="--i:5" class="nav-wide"><a href="#teaching">Talks</a></li>
+                    <li style="--i:6"><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" hidden>
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/>
+                </svg>
+                <span class="theme-toggle-label">Dark theme</span>
+            </button>
+        </header>
+
+        <div class="page">
+            <main id="main" tabindex="-1">
+                <!-- Opening -->
+                <section id="top" class="hero" aria-labelledby="hero-title">
+                    <div class="wrap hero-grid">
+                        <div class="hero-text">
+                            <ul class="fields">
+                                <li>Quantitative genetics</li>
+                                <li>Plant breeding</li>
+                                <li>Scientific software</li>
+                            </ul>
+                            <h1 id="hero-title">Marcelo Mollinari, PhD</h1>
+                            <p class="role">
+                                Quantitative Geneticist / Consultant at
+                                <a href="https://www.abacusbio.com/">AbacusBio</a>
+                            </p>
+                            <p class="lede">
+                                My work spans statistical methodology, scientific software, and applications of
+                                quantitative genetics to complex breeding populations, bringing together genetic theory,
+                                computational methods, and practical statistical analysis. It includes MAPpoly and
+                                MAPpoly2, open-source software for linkage mapping and haplotype inference in diploid
+                                and polyploid populations.
+                            </p>
+                            <p class="previously">Previously Research Assistant Professor, North Carolina State University.</p>
+                            <div class="actions">
+                                <a class="btn btn-primary" href="#selected-work">Selected work</a>
+                                <a class="btn btn-secondary" href="#contact">Get in touch</a>
+                            </div>
+                            <ul class="profile-links" aria-label="Professional profiles">
+                                <li><a rel="me" href="https://scholar.google.com/citations?user=oUaRf4oAAAAJ&amp;hl=en">Google Scholar</a></li>
+                                <li><a rel="me" href="https://github.com/mmollina">GitHub</a></li>
+                                <li><a rel="me" href="https://www.linkedin.com/in/mmollina">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                        <div class="hero-portrait">
+                            <picture>
+                                <source type="image/webp" srcset="images/profile-320.webp 320w, images/profile-640.webp 640w"
+                                    sizes="(min-width: 48rem) 17rem, 7rem">
+                                <img src="images/profile.jpg" width="640" height="640" fetchpriority="high" decoding="async"
+                                    alt="Portrait of Marcelo Mollinari">
+                            </picture>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How the pieces connect -->
+                <section class="approach" aria-labelledby="approach-title">
+                    <div class="wrap">
+                        <h2 id="approach-title" class="visually-hidden">Approach</h2>
+                        <ul class="approach-grid">
+                            <li>
+                                <h3>Statistical methods</h3>
+                                <p>Hidden Markov, random-effect, and mixed models for mapping, QTL analysis, genetic evaluation, and prediction.</p>
+                            </li>
+                            <li>
+                                <h3>Working with breeders</h3>
+                                <p>From research programs in polyploid crops to commercial breeding in horticultural crops, forest trees, and livestock.</p>
+                            </li>
+                            <li>
+                                <h3>Usable tools</h3>
+                                <p>Open R and C++ packages, and reproducible workflows that make analyses accessible to breeders.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Work: the scientific projects, then the interactive explorations. The Work link in the navigation points here. -->
+                <div id="work">
+                    <!-- Selected scientific work -->
+                    <section id="selected-work" class="section" aria-labelledby="work-title">
+                        <span id="research" class="anchor-alias" aria-hidden="true"></span>
+                        <div class="wrap">
+                            <header class="section-head">
+                                <h2 id="work-title">Selected scientific work</h2>
+                                <p>Public research and software projects, from statistical models to the tools that put them to use.</p>
+                            </header>
+
+                            <div class="projects">
+                                <article class="project project-featured">
+                                    <header class="project-head">
+                                        <p class="kicker">Genetic mapping · Polyploids</p>
+                                        <h3>Multi-family linkage maps in polyploids</h3>
+                                        <p class="role-note">Creator and lead developer of MAPpoly and MAPpoly2.</p>
+                                    </header>
+                                    <div class="project-body">
+                                        <dl class="pac">
+                                            <div>
+                                                <dt>Problem</dt>
+                                                <dd>Breeding programs often work with several related crosses. Linkage maps built one family at a time contain partly different sets of markers and use only the information within each family.</dd>
+                                            </div>
+                                            <div class="pac-approach">
+                                                <dt>Approach</dt>
+                                                <dd id="approach-1">MAPpoly2 extends the single-family models in MAPpoly to interconnected diploid and autopolyploid families. A hidden Markov model builds a map for each parent. These are combined into a joint map, which is then recomputed to place the remaining markers. Ploidy levels 2, 4, and 6 can be combined in any configuration, and the computationally intensive steps are written in C++.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Contribution</dt>
+                                                <dd>Integrated linkage maps that combine information across interconnected families, implemented as open-source R software. The example output below is a consensus map for a multiparental potato population.</dd>
+                                            </div>
+                                        </dl>
+                                        <p class="links">
+                                            <a href="https://github.com/mmollina/mappoly2">MAPpoly2 on GitHub</a>
+                                            <a href="https://doi.org/10.1534/g3.119.400378">MAPpoly method (G3, 2019)</a>
+                                        </p>
+                                        <figure class="project-figure schem-figure">
+                                            <svg class="schem schem-map" viewBox="0 0 420 178" role="img" aria-labelledby="schem-title schem-desc">
+                                                <title id="schem-title">Integrating maps from several populations</title>
+                                                <desc id="schem-desc">Three populations each have markers mapped separately, at partly different positions. An arrow leads to a single consensus map that contains the markers from all three populations.</desc>
+                                                <g class="pop pop-1" data-pop="1" data-y="22">
+                                                    <text x="0" y="27">Pop 1</text>
+                                                    <line class="backbone" x1="98" y1="22" x2="402.5" y2="22"/>
+                                                    <g class="markers"><circle cx="98" cy="22" r="5" data-k="0"/><circle cx="127" cy="22" r="5" data-k="2"/><circle cx="141.5" cy="22" r="5" data-k="3"/><circle cx="156" cy="22" r="5" data-k="4"/><circle cx="185" cy="22" r="5" data-k="6"/><circle cx="199.5" cy="22" r="5" data-k="7"/><circle cx="214" cy="22" r="5" data-k="8"/><circle cx="228.5" cy="22" r="5" data-k="9"/><circle cx="243" cy="22" r="5" data-k="10"/><circle cx="272" cy="22" r="5" data-k="12"/><circle cx="286.5" cy="22" r="5" data-k="13"/><circle cx="301" cy="22" r="5" data-k="14"/><circle cx="315.5" cy="22" r="5" data-k="15"/><circle cx="330" cy="22" r="5" data-k="16"/><circle cx="359" cy="22" r="5" data-k="18"/><circle cx="373.5" cy="22" r="5" data-k="19"/><circle cx="388" cy="22" r="5" data-k="20"/><circle cx="402.5" cy="22" r="5" data-k="21"/></g>
+                                                </g>
+                                                <g class="pop pop-2" data-pop="2" data-y="54">
+                                                    <text x="0" y="59">Pop 2</text>
+                                                    <line class="backbone" x1="112.5" y1="54" x2="373.5" y2="54"/>
+                                                    <g class="markers"><circle cx="112.5" cy="54" r="5" data-k="1"/><circle cx="141.5" cy="54" r="5" data-k="3"/><circle cx="156" cy="54" r="5" data-k="4"/><circle cx="170.5" cy="54" r="5" data-k="5"/><circle cx="199.5" cy="54" r="5" data-k="7"/><circle cx="228.5" cy="54" r="5" data-k="9"/><circle cx="243" cy="54" r="5" data-k="10"/><circle cx="257.5" cy="54" r="5" data-k="11"/><circle cx="286.5" cy="54" r="5" data-k="13"/><circle cx="315.5" cy="54" r="5" data-k="15"/><circle cx="344.5" cy="54" r="5" data-k="17"/><circle cx="373.5" cy="54" r="5" data-k="19"/></g>
+                                                </g>
+                                                <g class="pop pop-3" data-pop="3" data-y="86">
+                                                    <text x="0" y="91">Pop 3</text>
+                                                    <line class="backbone" x1="127" y1="86" x2="402.5" y2="86"/>
+                                                    <g class="markers"><circle cx="127" cy="86" r="5" data-k="2"/><circle cx="185" cy="86" r="5" data-k="6"/><circle cx="214" cy="86" r="5" data-k="8"/><circle cx="257.5" cy="86" r="5" data-k="11"/><circle cx="301" cy="86" r="5" data-k="14"/><circle cx="330" cy="86" r="5" data-k="16"/><circle cx="344.5" cy="86" r="5" data-k="17"/><circle cx="388" cy="86" r="5" data-k="20"/><circle cx="402.5" cy="86" r="5" data-k="21"/></g>
+                                                </g>
+                                                <path class="schem-arrow" d="M241.2 112 h18 v12 h9 l-18 16 l-18 -16 h9 z"/>
+                                                <g class="consensus">
+                                                    <text x="0" y="164">Consensus</text>
+                                                    <rect class="cons-bar" x="92" y="150" width="316.5" height="20" rx="4"/>
+                                                    <g class="cons-ticks"><line x1="98" y1="152" x2="98" y2="168" data-k="0"/><line x1="112.5" y1="152" x2="112.5" y2="168" data-k="1"/><line x1="127" y1="152" x2="127" y2="168" data-k="2"/><line x1="141.5" y1="152" x2="141.5" y2="168" data-k="3"/><line x1="156" y1="152" x2="156" y2="168" data-k="4"/><line x1="170.5" y1="152" x2="170.5" y2="168" data-k="5"/><line x1="185" y1="152" x2="185" y2="168" data-k="6"/><line x1="199.5" y1="152" x2="199.5" y2="168" data-k="7"/><line x1="214" y1="152" x2="214" y2="168" data-k="8"/><line x1="228.5" y1="152" x2="228.5" y2="168" data-k="9"/><line x1="243" y1="152" x2="243" y2="168" data-k="10"/><line x1="257.5" y1="152" x2="257.5" y2="168" data-k="11"/><line x1="272" y1="152" x2="272" y2="168" data-k="12"/><line x1="286.5" y1="152" x2="286.5" y2="168" data-k="13"/><line x1="301" y1="152" x2="301" y2="168" data-k="14"/><line x1="315.5" y1="152" x2="315.5" y2="168" data-k="15"/><line x1="330" y1="152" x2="330" y2="168" data-k="16"/><line x1="344.5" y1="152" x2="344.5" y2="168" data-k="17"/><line x1="359" y1="152" x2="359" y2="168" data-k="18"/><line x1="373.5" y1="152" x2="373.5" y2="168" data-k="19"/><line x1="388" y1="152" x2="388" y2="168" data-k="20"/><line x1="402.5" y1="152" x2="402.5" y2="168" data-k="21"/></g>
+                                                </g>
+                                            </svg>
+                                            <figcaption>Maps from separate populations combined into one consensus map
+                                                (simplified).</figcaption>
+                                        </figure>
+                                        <details class="more">
+                                            <summary>Original figure: how MAPpoly2 builds the map</summary>
+                                            <div class="more-body">
+                                                <figure>
+                                                    <a class="zoom" href="images/hmm.webp">
+                                                        <picture>
+                                                            <source type="image/webp"
+                                                                srcset="images/hmm-1200.webp 1200w, images/hmm.webp 2438w"
+                                                                sizes="(min-width: 72rem) 40rem, 92vw">
+                                                            <img src="images/hmm.png" width="2438" height="956" loading="lazy" decoding="async"
+                                                                alt="Original figure: markers mapped separately in three populations are linked through a hidden Markov model into a single consensus map, with the full caption below the diagram.">
+                                                        </picture>
+                                                        <span class="visually-hidden">(enlarge figure)</span>
+                                                    </a>
+                                                    <figcaption>Original figure with its full caption.</figcaption>
+                                                </figure>
+                                            </div>
+                                        </details>
+                                        <details class="more">
+                                            <summary>Example output: a potato consensus map</summary>
+                                            <div class="more-body">
+                                                <figure>
+                                                    <a class="zoom" href="images/mappoly2.webp">
+                                                        <picture>
+                                                            <source type="image/webp"
+                                                                srcset="images/mappoly2-1200.webp 1200w, images/mappoly2.webp 2438w"
+                                                                sizes="(min-width: 72rem) 40rem, 92vw">
+                                                            <img src="images/mappoly2.png" width="2438" height="1064" loading="lazy" decoding="async"
+                                                                alt="MAPpoly2 output for a multiparental potato population: a population summary table, per-family and consensus maps for 12 chromosomes, and the final consensus linkage map.">
+                                                        </picture>
+                                                        <span class="visually-hidden">(enlarge figure)</span>
+                                                    </a>
+                                                </figure>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </article>
+
+                                <article class="project" id="halfsibmap-work">
+                                    <header class="project-head">
+                                        <p class="kicker">Recent methods development</p>
+                                        <h3>Maternal maps from open-pollinated families</h3>
+                                    </header>
+                                    <div class="project-body">
+                                        <dl class="pac">
+                                            <div>
+                                                <dt>Problem</dt>
+                                                <dd>In open-pollinated families the mother is known and genotyped, but the fathers are not observed. Persistent paternal haplotype-sharing tracts, as arise when some pollen parents are related to the mother, can otherwise be absorbed into the maternal recombination map.</dd>
+                                            </div>
+                                            <div class="pac-approach">
+                                                <dt>Approach</dt>
+                                                <dd id="approach-2">A source-aware hidden Markov model pairs the transmitted maternal homolog with a paternal source state, using the offspring genotypes and the genotyped mother. Paternal haplotype-sharing tracts are modelled explicitly. These states describe shared tracts statistically; they do not identify fathers. Intervals without linkage are reported as gaps rather than as large distances.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Contribution</dt>
+                                                <dd>HalfSibMap, an R package that builds maternal linkage maps and reconstructs each offspring's maternal inheritance in diploid open-pollinated families.</dd>
+                                            </div>
+                                        </dl>
+                                        <dl class="facts">
+                                            <div>
+                                                <dt>Role</dt>
+                                                <dd>Creator and lead developer, with co-authors Kim McKeever, Molly Irvin, and Fikret Isik.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Status</dt>
+                                                <dd>Available from GitHub; a methodological manuscript is in preparation.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Code</dt>
+                                                <dd><a href="https://github.com/mmollina/HalfSibMap">HalfSibMap on GitHub</a></dd>
+                                            </div>
+                                        </dl>
+                                        <figure class="project-figure schem-figure">
+                                            <svg class="schem schem-hs" viewBox="0 0 420 218" role="img" aria-labelledby="hs-title hs-desc">
+                                                <title id="hs-title">Reconstructing maternal inheritance in an open-pollinated family</title>
+                                                <desc id="hs-desc">The mother's two homologs are drawn as two bars; the fathers are not observed. Below, ten offspring are each drawn as a bar showing which maternal homolog they inherited along the linkage group, changing from one homolog to the other at each crossover. A maternal linkage map with marker positions runs along the bottom.</desc>
+                                                <g class="hs-legend">
+                                                    <rect class="hom-1" x="240" y="2.5" width="8" height="8"/><text x="252" y="10.5">homolog 1</text>
+                                                    <rect class="hom-2" x="326" y="2.5" width="8" height="8"/><text x="338" y="10.5">homolog 2</text>
+                                                </g>
+                                                <g class="hs-mother">
+                                                    <text x="0" y="31.5">Mother</text>
+                                                    <rect class="hom-1" x="108" y="18" width="296" height="7"/>
+                                                    <rect class="hom-2" x="108" y="28" width="296" height="7"/>
+                                                </g>
+                                                <g class="hs-fathers">
+                                                    <text x="0" y="54.5">Fathers</text>
+                                                    <rect class="hs-unknown" x="108" y="42" width="296" height="15" rx="2"/>
+                                                    <text class="hs-note" x="256" y="53.5" text-anchor="middle">not observed</text>
+                                                </g>
+                                                <path class="schem-arrow" d="M248.8 63 h14.4 v9.6 h7.2 l-14.4 12.8 l-14.4 -12.8 h7.2 z"/>
+                                                <g class="hs-offspring">
+                                                    <text x="0" y="141.2">Offspring</text>
+                                                    <g class="hs-row" data-y="94" data-homs="1,2" data-cross="153.9"><rect class="hom-1" x="108" y="94" width="45.9" height="7"/><rect class="hom-2" x="153.9" y="94" width="250.1" height="7"/></g>
+                                                    <g class="hs-row" data-y="103.5" data-homs="1,2" data-cross="219"><rect class="hom-1" x="108" y="103.5" width="111" height="7"/><rect class="hom-2" x="219" y="103.5" width="185" height="7"/></g>
+                                                    <g class="hs-row" data-y="113" data-homs="1,2,1" data-cross="284.1,381.8"><rect class="hom-1" x="108" y="113" width="176.1" height="7"/><rect class="hom-2" x="284.1" y="113" width="97.7" height="7"/><rect class="hom-1" x="381.8" y="113" width="22.2" height="7"/></g>
+                                                    <g class="hs-row" data-y="122.5" data-homs="1,2" data-cross="344.8"><rect class="hom-1" x="108" y="122.5" width="236.8" height="7"/><rect class="hom-2" x="344.8" y="122.5" width="59.2" height="7"/></g>
+                                                    <g class="hs-row" data-y="132" data-homs="1"><rect class="hom-1" x="108" y="132" width="296" height="7"/></g>
+                                                    <g class="hs-row" data-y="141.5" data-homs="2,1" data-cross="131.7"><rect class="hom-2" x="108" y="141.5" width="23.7" height="7"/><rect class="hom-1" x="131.7" y="141.5" width="272.3" height="7"/></g>
+                                                    <g class="hs-row" data-y="151" data-homs="2,1,2" data-cross="196.8,324.1"><rect class="hom-2" x="108" y="151" width="88.8" height="7"/><rect class="hom-1" x="196.8" y="151" width="127.3" height="7"/><rect class="hom-2" x="324.1" y="151" width="79.9" height="7"/></g>
+                                                    <g class="hs-row" data-y="160.5" data-homs="2,1" data-cross="260.4"><rect class="hom-2" x="108" y="160.5" width="152.4" height="7"/><rect class="hom-1" x="260.4" y="160.5" width="143.6" height="7"/></g>
+                                                    <g class="hs-row" data-y="170" data-homs="2,1" data-cross="365.5"><rect class="hom-2" x="108" y="170" width="257.5" height="7"/><rect class="hom-1" x="365.5" y="170" width="38.5" height="7"/></g>
+                                                    <g class="hs-row" data-y="179.5" data-homs="2"><rect class="hom-2" x="108" y="179.5" width="296" height="7"/></g>
+                                                </g>
+                                                <g class="hs-map">
+                                                    <text x="0" y="209">Maternal map</text>
+                                                    <rect class="cons-bar" x="102" y="196" width="308" height="16" rx="4"/>
+                                                    <g class="hs-ticks"><line x1="108" y1="198" x2="108" y2="210"/><line x1="122.8" y1="198" x2="122.8" y2="210"/><line x1="140.6" y1="198" x2="140.6" y2="210"/><line x1="167.2" y1="198" x2="167.2" y2="210"/><line x1="185" y1="198" x2="185" y2="210"/><line x1="208.6" y1="198" x2="208.6" y2="210"/><line x1="229.4" y1="198" x2="229.4" y2="210"/><line x1="247.1" y1="198" x2="247.1" y2="210"/><line x1="273.8" y1="198" x2="273.8" y2="210"/><line x1="294.5" y1="198" x2="294.5" y2="210"/><line x1="315.2" y1="198" x2="315.2" y2="210"/><line x1="333" y1="198" x2="333" y2="210"/><line x1="356.6" y1="198" x2="356.6" y2="210"/><line x1="374.4" y1="198" x2="374.4" y2="210"/><line x1="389.2" y1="198" x2="389.2" y2="210"/><line x1="404" y1="198" x2="404" y2="210"/></g>
+                                                </g>
+                                            </svg>
+                                            <figcaption>Reconstructed maternal inheritance: which of the mother's two homologs each
+                                                offspring carries along a linkage group (simplified).</figcaption>
+                                        </figure>
+                                        <details class="more">
+                                            <summary>Example output: one linkage group</summary>
+                                            <div class="more-body">
+                                                <figure class="method-figure">
+                                                    <a class="zoom" href="images/fig_lg01_inference_composite_hybrid.pdf"
+                                                        data-zoom="images/halfsibmap-lg01-example.webp">
+                                                        <picture>
+                                                            <source type="image/webp"
+                                                                srcset="images/halfsibmap-lg01-example-1120.webp 1120w, images/halfsibmap-lg01-example.webp 2240w"
+                                                                sizes="(min-width: 36rem) 31rem, 92vw">
+                                                            <img src="images/halfsibmap-lg01-example.png" width="2240" height="2014"
+                                                                loading="lazy" decoding="async"
+                                                                alt="HalfSibMap output showing a recombination heatmap, reconstructed maternal inheritance, and paternal-process summaries along a linkage group.">
+                                                        </picture>
+                                                        <span class="visually-hidden">(enlarge figure)</span>
+                                                    </a>
+                                                    <figcaption>Example HalfSibMap output showing linkage mapping,
+                                                        reconstructed maternal inheritance, and paternal-process
+                                                        diagnostics.</figcaption>
+                                                </figure>
+                                                <p class="figure-links">
+                                                    <a href="images/fig_lg01_inference_composite_hybrid.pdf">View
+                                                        full-size figure (PDF)</a>
+                                                </p>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </article>
+
+                                <article class="project">
+                                    <header class="project-head">
+                                        <p class="kicker">Genomics · Sweetpotato</p>
+                                        <h3>Inheritance and genome architecture of hexaploid sweetpotato</h3>
+                                    </header>
+                                    <div class="project-body">
+                                        <dl class="pac">
+                                            <div>
+                                                <dt>Problem</dt>
+                                                <dd>Hexaploid sweetpotato has six sets of chromosomes (2n&nbsp;=&nbsp;6x&nbsp;=&nbsp;90), making inheritance analysis more complex. Because of this, genetic studies in sweetpotato lagged well behind those in major diploid crops.</dd>
+                                            </div>
+                                            <div class="pac-approach">
+                                                <dt>Approach</dt>
+                                                <dd id="approach-3">Ultra-dense multilocus mapping in a full-sib population from the cross Beauregard × Tanzania, using MAPpoly and more than 30,000 informative SNPs. Genotype probabilities were computed across the genome for every individual, and the complete hexaploid haplotypes of the offspring were inferred.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Contribution</dt>
+                                                <dd>An ultra-dense integrated genetic map with 96.5% collinearity with the diploid relative <em>Ipomoea trifida</em>. Inheritance was hexasomic in all linkage groups, apart from low levels of preferential pairing in linkage group 2; 73.3% of meiotic configurations were resolved as bivalents and 15.7% showed multivalent signatures. Related work includes a chapter on genetic maps in sweetpotato and, as a co-author, a phased chromosome-level genome assembly.</dd>
+                                            </div>
+                                        </dl>
+                                        <p class="links">
+                                            <a href="https://doi.org/10.1534/g3.119.400620">Inheritance (G3, 2020)</a>
+                                            <a href="https://doi.org/10.1038/s41477-025-02079-6">Genome assembly (Nature Plants, 2025)</a>
+                                            <a href="https://doi.org/10.1007/978-3-031-65003-1_5">Genetic maps in sweetpotato (2025)</a>
+                                        </p>
+                                        <figure class="project-figure schem-figure">
+                                            <svg class="schem schem-hx" viewBox="0 0 420 260" role="img" aria-labelledby="hx-title hx-desc">
+                                                <title id="hx-title">Haplotype reconstruction and meiotic pairing in one hexaploid offspring</title>
+                                                <desc id="hx-desc">Each parent, Beauregard and Tanzania, has six homologs, drawn as six coloured bars. The offspring has six homologs, three inherited from each parent. One is a whole parental homolog; the other five are built from segments of two or three homologs of the same parent, joined at crossovers. Each crossover is also marked on the parent, between the two homologs that exchanged segments. Two further views show what the crossovers say about pairing at meiosis. In Beauregard each crossover joins a different pair of homologs and no homolog has two partners, which is consistent with three bivalents. In Tanzania the homologs paired on the left part of the chromosome are not the ones paired on the right part: four homologs exchanged with two different partners. That change of partners joins all six homologs into one hexavalent, drawn as a star with six arms, each arm a pair of homologs, and the change of partners at its centre. A fourth view picks out, in the bivalents and in the star, the three chromosomes each meiosis sent to its gamete: each follows one homolog and passes to its partner at a crossover. In the last view the two gametes come together as the six homologs of the offspring.</desc>
+                                                <g class="hx-parent" data-parent="Beauregard">
+                                                    <text x="0" y="33.5">Beauregard</text>
+                                                    <rect class="hx hx-a" data-hom="a" x="108" y="8" width="296" height="5"/>
+                                                    <rect class="hx hx-b" data-hom="b" x="108" y="15" width="296" height="5"/>
+                                                    <rect class="hx hx-c" data-hom="c" x="108" y="22" width="296" height="5"/>
+                                                    <rect class="hx hx-d" data-hom="d" x="108" y="29" width="296" height="5"/>
+                                                    <rect class="hx hx-e" data-hom="e" x="108" y="36" width="296" height="5"/>
+                                                    <rect class="hx hx-f" data-hom="f" x="108" y="43" width="296" height="5"/>
+                                                    <g class="hx-link" data-pair="ce" data-x="240.8"><line class="hx-link-halo" x1="240.8" x2="240.8" y1="24.5" y2="38.5"/><line x1="240.8" x2="240.8" y1="24.5" y2="38.5"/><circle cx="240.8" cy="24.5" r="1.7"/><circle cx="240.8" cy="38.5" r="1.7"/></g>
+                                                    <g class="hx-link" data-pair="ab" data-x="285.1"><line class="hx-link-halo" x1="285.1" x2="285.1" y1="10.5" y2="17.5"/><line x1="285.1" x2="285.1" y1="10.5" y2="17.5"/><circle cx="285.1" cy="10.5" r="1.7"/><circle cx="285.1" cy="17.5" r="1.7"/></g>
+                                                </g>
+                                                <g class="hx-parent" data-parent="Tanzania">
+                                                    <text x="0" y="85.5">Tanzania</text>
+                                                    <rect class="hx hx-g" data-hom="g" x="108" y="60" width="296" height="5"/>
+                                                    <rect class="hx hx-h" data-hom="h" x="108" y="67" width="296" height="5"/>
+                                                    <rect class="hx hx-i" data-hom="i" x="108" y="74" width="296" height="5"/>
+                                                    <rect class="hx hx-j" data-hom="j" x="108" y="81" width="296" height="5"/>
+                                                    <rect class="hx hx-k" data-hom="k" x="108" y="88" width="296" height="5"/>
+                                                    <rect class="hx hx-l" data-hom="l" x="108" y="95" width="296" height="5"/>
+                                                    <g class="hx-link" data-pair="gk" data-x="137.2"><line class="hx-link-halo" x1="137.2" x2="137.2" y1="62.5" y2="90.5"/><line x1="137.2" x2="137.2" y1="62.5" y2="90.5"/><circle cx="137.2" cy="62.5" r="1.7"/><circle cx="137.2" cy="90.5" r="1.7"/></g>
+                                                    <g class="hx-link" data-pair="hj" data-x="162.9"><line class="hx-link-halo" x1="162.9" x2="162.9" y1="69.5" y2="83.5"/><line x1="162.9" x2="162.9" y1="69.5" y2="83.5"/><circle cx="162.9" cy="69.5" r="1.7"/><circle cx="162.9" cy="83.5" r="1.7"/></g>
+                                                    <g class="hx-link" data-pair="il" data-x="169.3"><line class="hx-link-halo" x1="169.3" x2="169.3" y1="76.5" y2="97.5"/><line x1="169.3" x2="169.3" y1="76.5" y2="97.5"/><circle cx="169.3" cy="76.5" r="1.7"/><circle cx="169.3" cy="97.5" r="1.7"/></g>
+                                                    <g class="hx-link" data-pair="gl" data-x="257.5"><line class="hx-link-halo" x1="257.5" x2="257.5" y1="62.5" y2="97.5"/><line x1="257.5" x2="257.5" y1="62.5" y2="97.5"/><circle cx="257.5" cy="62.5" r="1.7"/><circle cx="257.5" cy="97.5" r="1.7"/></g>
+                                                    <g class="hx-link" data-pair="hi" data-x="275.9"><line class="hx-link-halo" x1="275.9" x2="275.9" y1="69.5" y2="76.5"/><line x1="275.9" x2="275.9" y1="69.5" y2="76.5"/><circle cx="275.9" cy="69.5" r="1.7"/><circle cx="275.9" cy="76.5" r="1.7"/></g>
+                                                </g>
+                                                <path class="schem-arrow" d="M248.8 114 h14.4 v9.6 h7.2 l-14.4 12.8 l-14.4 -12.8 h7.2 z"/>
+                                                <g class="hx-offspring">
+                                                    <text x="0" y="194.5">Offspring</text>
+                                                    <g class="hx-row" data-y="154" data-parent="Beauregard" data-cross="240.8"><rect class="hx-slot" x="108" y="154" width="296" height="8.5"/><rect class="hx hx-seg hx-e" data-hom="e" x="108" y="154" width="132.8" height="8.5"/><rect class="hx hx-seg hx-c" data-hom="c" x="240.8" y="154" width="163.2" height="8.5"/></g>
+                                                    <g class="hx-row" data-y="165.5" data-parent="Beauregard" data-cross="285.1"><rect class="hx-slot" x="108" y="165.5" width="296" height="8.5"/><rect class="hx hx-seg hx-a" data-hom="a" x="108" y="165.5" width="177.1" height="8.5"/><rect class="hx hx-seg hx-b" data-hom="b" x="285.1" y="165.5" width="118.9" height="8.5"/></g>
+                                                    <g class="hx-row" data-y="177" data-parent="Beauregard"><rect class="hx-slot" x="108" y="177" width="296" height="8.5"/><rect class="hx hx-seg hx-f" data-hom="f" x="108" y="177" width="296" height="8.5"/></g>
+                                                    <g class="hx-row" data-y="192.5" data-parent="Tanzania" data-cross="162.9"><rect class="hx-slot" x="108" y="192.5" width="296" height="8.5"/><rect class="hx hx-seg hx-h" data-hom="h" x="108" y="192.5" width="54.9" height="8.5"/><rect class="hx hx-seg hx-j" data-hom="j" x="162.9" y="192.5" width="241.1" height="8.5"/></g>
+                                                    <g class="hx-row" data-y="204" data-parent="Tanzania" data-cross="137.2,257.5"><rect class="hx-slot" x="108" y="204" width="296" height="8.5"/><rect class="hx hx-seg hx-k" data-hom="k" x="108" y="204" width="29.2" height="8.5"/><rect class="hx hx-seg hx-g" data-hom="g" x="137.2" y="204" width="120.3" height="8.5"/><rect class="hx hx-seg hx-l" data-hom="l" x="257.5" y="204" width="146.5" height="8.5"/></g>
+                                                    <g class="hx-row" data-y="215.5" data-parent="Tanzania" data-cross="169.3,275.9"><rect class="hx-slot" x="108" y="215.5" width="296" height="8.5"/><rect class="hx hx-seg hx-l" data-hom="l" x="108" y="215.5" width="61.3" height="8.5"/><rect class="hx hx-seg hx-i" data-hom="i" x="169.3" y="215.5" width="106.6" height="8.5"/><rect class="hx hx-seg hx-h" data-hom="h" x="275.9" y="215.5" width="128.1" height="8.5"/></g>
+                                                </g>
+                                            </svg>
+                                            <figcaption>One offspring of the Beauregard × Tanzania cross, linkage group 1. It carries three homologs from each
+                                                hexaploid parent, most of them rebuilt from segments of that parent's six homologs.
+                                                The crossovers also show how the homologs paired at meiosis: consistent with three
+                                                bivalents in Beauregard, and with one hexavalent in Tanzania, where homologs changed
+                                                partners along the chromosome (simplified).</figcaption>
+                                        </figure>
+                                        <details class="more">
+                                            <summary>Full example: homolog probabilities for this offspring</summary>
+                                            <div class="more-body">
+                                                <figure>
+                                                    <a class="zoom" href="images/sweetpotato-bt05-320.png">
+                                                        <img src="images/sweetpotato-bt05-320.png" width="2180" height="868" loading="lazy" decoding="async"
+                                                            alt="Original figure: probability profiles along about 300 centimorgans for the six Beauregard homologs, a to f, and the six Tanzania homologs, g to l, with arrows at the recombination points; beside them, the resulting gametes and the six reconstructed homologs of individual BT05.320.">
+                                                        <span class="visually-hidden">(enlarge figure)</span>
+                                                    </a>
+                                                    <figcaption>Probability profiles of the 12 parental homologs for offspring BT05.320, linkage
+                                                        group 1, with the resulting gametes and the reconstructed haplotype. Part of Figure 3
+                                                        in the 2020 G3 paper.</figcaption>
+                                                </figure>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </article>
+
+                                <article class="project">
+                                    <header class="project-head">
+                                        <p class="kicker">Visualization</p>
+                                        <h3>Exploring polyploid genetic analyses in one place</h3>
+                                        <p class="role-note">Conceptual lead of VIEWpoly.</p>
+                                    </header>
+                                    <div class="project-body">
+                                        <dl class="pac">
+                                            <div>
+                                                <dt>Problem</dt>
+                                                <dd>Results from linkage, QTL, and genome analyses in polyploids often sit in separate tools.</dd>
+                                            </div>
+                                            <div class="pac-approach">
+                                                <dt>Approach</dt>
+                                                <dd id="approach-4">VIEWpoly is an interactive application that brings them together, so users can explore candidate genes in a genome browser. It reads output from MAPpoly, polymapR, diaQTL, QTLpoly, and polyqtlR.</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Contribution</dt>
+                                                <dd>One place to explore linkage, QTL, and genomic results from five polyploid analysis packages, published in the <em>Journal of Open Source Software</em> (2022) and distributed on CRAN.</dd>
+                                            </div>
+                                        </dl>
+                                        <p class="links">
+                                            <a href="https://doi.org/10.21105/joss.04242">VIEWpoly paper (JOSS, 2022)</a>
+                                            <a href="https://www.youtube.com/watch?v=OBt_jebhfeY">Video tutorial</a>
+                                        </p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Interactive explorations: standalone simulations of general principles.
+                         Everything shown is simulated by explorations.js in the visitor's browser. -->
+                    <section id="explorations" class="section" aria-labelledby="explorations-title">
+                        <span id="applied" class="anchor-alias" aria-hidden="true"></span>
+                        <div class="wrap">
+                            <header class="section-head">
+                                <h2 id="explorations-title">Interactive explorations in quantitative genetics</h2>
+                                <p>Quantitative genetics brings together statistical inference, genetic theory, and
+                                    computation to understand biological variation and inform breeding decisions. These
+                                    explorations take three ideas from that much larger field and make them tangible
+                                    with simulated data.</p>
+                            </header>
+                            <noscript>
+                                <p class="minor">The explorations are interactive and need JavaScript to run.</p>
+                            </noscript>
+
+                            <div class="projects explorations">
+                                <article class="project exploration">
+                                    <header class="project-head">
+                                        <p class="kicker">Mixed models · Multi-environment trials</p>
+                                        <h3 id="exploration-trials">How do environmental and field effects influence estimates of genetic merit?</h3>
+                                    </header>
+                                    <div class="project-body">
+                                        <p>What is measured on a plot reflects more than genetic merit. The environment
+                                            of the trial, the plot’s position in the field, and the way each genotype
+                                            responds to that environment all contribute. Growing the same genotypes in
+                                            several environments makes it possible to tell these sources apart. Here a
+                                            mixed model splits three simulated trials into their parts.</p>
+                                    </div>
+                                    <figure class="viz" data-viz="trials" aria-labelledby="exploration-trials" hidden>
+                                        <div class="viz-stage"></div>
+                                        <figcaption class="viz-note">Simulated data, for illustration only: not results from any breeding program. The models are fitted in your browser.</figcaption>
+                                    </figure>
+                                </article>
+
+                                <article class="project exploration">
+                                    <header class="project-head">
+                                        <p class="kicker">Relationship matrices · Pedigree and markers</p>
+                                        <h3 id="exploration-relationships">What can genomic information reveal about expected genetic relationships?</h3>
+                                    </header>
+                                    <div class="project-body">
+                                        <p>A pedigree describes the expected genetic relationship between individuals,
+                                            while genomic markers provide an estimate of their genetic relationship
+                                            based on observed marker information. The two are related but not identical:
+                                            relatives do not share exactly the expected fraction of their genomes, and
+                                            markers measure that fraction with some error. Comparing them shows this
+                                            variation and, occasionally, pairs that do not fit the pedigree at all.</p>
+                                    </div>
+                                    <figure class="viz" data-viz="kinship" aria-labelledby="exploration-relationships" hidden>
+                                        <div class="viz-stage"></div>
+                                        <figcaption class="viz-note">A generic simulated population, for illustration only: five parents, four families that share parents, and three repeated samples. Not data from any breeding program.</figcaption>
+                                    </figure>
+                                </article>
+
+                                <article class="project exploration">
+                                    <header class="project-head">
+                                        <p class="kicker">Reaction norms · Selection across environments</p>
+                                        <h3 id="exploration-gxe">Is the best genotype the same in every environment?</h3>
+                                    </header>
+                                    <div class="project-body">
+                                        <p>Genotypes can differ in how they respond to the environment. When they do,
+                                            the differences between them change from one environment to the next,
+                                            sometimes only in size and sometimes in order. Each line below is one
+                                            genotype’s genetic merit along an environmental gradient. Move the target to
+                                            see which five would be selected there.</p>
+                                    </div>
+                                    <figure class="viz" data-viz="gxe" aria-labelledby="exploration-gxe" hidden>
+                                        <div class="viz-stage"></div>
+                                        <figcaption class="viz-note">Simulated data, for illustration only: not results from any breeding program. Genetic merit is simulated and treated as known; uncertainty in its estimation is not represented.</figcaption>
+                                    </figure>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Software -->
+                <section id="software" class="section" aria-labelledby="software-title">
+                    <span id="ggspoly-content" class="anchor-alias" aria-hidden="true"></span>
+                    <span id="simpoly-content" class="anchor-alias" aria-hidden="true"></span>
+                    <div class="wrap">
+                        <header class="section-head">
+                            <h2 id="software-title">Scientific software</h2>
+                            <p>Open-source R packages I develop, maintain, and contribute to.</p>
+                        </header>
+
+                        <ul class="software-list">
+                            <li class="sw-combined">
+                                <div class="sw-head">
+                                    <h3>MAPpoly &amp; MAPpoly2</h3>
+                                    <span class="tag">Creator and lead developer</span>
+                                </div>
+                                <div class="sw-tools">
+                                    <div class="sw-tool" id="mappoly-content">
+                                        <h4>MAPpoly</h4>
+                                        <p>Linkage analysis and haplotype phasing within diploid and autopolyploid families.</p>
+                                        <p class="links">
+                                            <a href="https://CRAN.R-project.org/package=mappoly">MAPpoly on CRAN</a>
+                                            <a href="https://github.com/mmollina/MAPpoly">MAPpoly on GitHub</a>
+                                            <a href="https://academic.oup.com/g3journal/article-abstract/9/10/3297/6026667">Method (G3, 2019)</a>
+                                            <a href="https://academic.oup.com/g3journal/article/10/1/281/6020289">Method (G3, 2020)</a>
+                                        </p>
+                                    </div>
+                                    <div class="sw-tool" id="mappoly2-content">
+                                        <h4>MAPpoly2</h4>
+                                        <p>Integrated linkage maps across interconnected diploid and autopolyploid families.</p>
+                                        <p class="links">
+                                            <a href="https://github.com/mmollina/mappoly2">MAPpoly2 on GitHub</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li id="onemap-content">
+                                <div class="sw-head">
+                                    <h3>OneMap</h3>
+                                    <span class="tag">Co-creator</span>
+                                </div>
+                                <div class="sw-body">
+                                    <p>Linkage maps in experimental crosses: full-sib, RIL, F2, and backcross.</p>
+                                    <p class="links">
+                                        <a href="https://CRAN.R-project.org/package=onemap">Current release on CRAN</a>
+                                        <a href="https://github.com/Cristianetaniguti/onemap">Development version</a>
+                                    </p>
+                                </div>
+                            </li>
+                            <li id="viewpoly-content">
+                                <div class="sw-head">
+                                    <h3>VIEWpoly</h3>
+                                    <span class="tag">Conceptual lead</span>
+                                </div>
+                                <div class="sw-body">
+                                    <p>Interactive exploration of linkage, QTL, and genomic results in polyploids.</p>
+                                    <p class="links">
+                                        <a href="https://CRAN.R-project.org/package=viewpoly">CRAN</a>
+                                        <a href="https://github.com/Breeding-Insight/viewpoly">GitHub</a>
+                                    </p>
+                                </div>
+                            </li>
+                            <li id="halfsibmap">
+                                <div class="sw-head">
+                                    <h3>HalfSibMap</h3>
+                                    <span class="tag">Creator and lead developer</span>
+                                </div>
+                                <div class="sw-body">
+                                    <p>Maternal linkage maps in diploid open-pollinated families with unobserved fathers.</p>
+                                    <p class="links">
+                                        <a href="https://github.com/mmollina/HalfSibMap">GitHub</a>
+                                        <span class="meta">Manuscript in preparation</span>
+                                    </p>
+                                </div>
+                            </li>
+                            <li id="qtlpoly-content">
+                                <div class="sw-head">
+                                    <h3>QTLpoly</h3>
+                                    <span class="tag tag-quiet">Contributor</span>
+                                </div>
+                                <div class="sw-body">
+                                    <p>Random-effect multiple QTL mapping in autopolyploid full-sib families.</p>
+                                    <p class="links">
+                                        <a href="https://github.com/guilherme-pereira/QTLpoly">GitHub</a>
+                                        <a href="https://doi.org/10.1534/genetics.120.303080">Method (Genetics, 2020)</a>
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Publications -->
+                <section id="publications" class="section" aria-labelledby="publications-title">
+                    <div class="wrap">
+                        <header class="section-head">
+                            <h2 id="publications-title">Selected publications</h2>
+                        </header>
+                        <ol class="pubs" id="publications-list" reversed>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2026</span>
+                                <div class="pub-cite">
+                                    Crowley J, Bjelland D, Hely F, Valente T, <strong>Mollinari M</strong>. (2026).
+                                    <a href="https://www.csastandards.org/research/agricultural-genomics-data-assessing-the-opportunity-for-data-standards">Agricultural genomics data: assessing the opportunity for data standards.</a>
+                                    Canadian Standards Association, Toronto, ON.
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2025</span>
+                                <div class="pub-cite">
+                                    Wu S, Sun H, Zhao X, Hamilton JP, <strong>Mollinari M</strong>, Gesteira GDS, Kitavi M,
+                                    Yan M, Wang H, Yang J, Yencho GC, Buell CR, Fei Z. (2025). Phased chromosome-level
+                                    assembly provides insight into the genome architecture of hexaploid sweetpotato.
+                                    <em>Nature Plants</em>, 11, 1951–1959.
+                                    <a href="https://doi.org/10.1038/s41477-025-02079-6">doi:10.1038/s41477-025-02079-6</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2025</span>
+                                <div class="pub-cite">
+                                    Gesteira GS, Pereira GS, Zeng ZB, <strong>Mollinari M</strong>. (2025). Genetic maps in
+                                    sweetpotato. In <em>The Sweetpotato Genome</em> (pp. 45–68). Springer.
+                                    <a href="https://doi.org/10.1007/978-3-031-65003-1_5">doi:10.1007/978-3-031-65003-1_5</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2022</span>
+                                <div class="pub-cite">
+                                    Taniguti CH, Gesteira GS, Lau J, Pereira GS, Zeng ZB, Byrne D, Riera-Lizarazu O,
+                                    <strong>Mollinari M</strong>. (2022). VIEWpoly: a visualization tool to integrate and
+                                    explore results of polyploid genetic analysis. <em>Journal of Open Source Software</em>,
+                                    7(74), 4242.
+                                    <a href="https://doi.org/10.21105/joss.04242">doi:10.21105/joss.04242</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2020</span>
+                                <div class="pub-cite">
+                                    Pereira GS, Gemenet DC, <strong>Mollinari M</strong>, Olukolu BA, Wood JC, Diaz F,
+                                    Mosquera V, Gruneberg WJ, Khan A, Buell CR, Yencho GC, Zeng ZB. (2020). Multiple QTL
+                                    mapping in autopolyploids: a random-effect model approach with application in a
+                                    hexaploid sweetpotato full-sib population. <em>Genetics</em>, 215(3), 579–595.
+                                    <a href="https://doi.org/10.1534/genetics.120.303080">doi:10.1534/genetics.120.303080</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2020</span>
+                                <div class="pub-cite">
+                                    <strong>Mollinari M</strong>, Olukolu BA, Pereira GS, Khan A, Gemenet D, Yencho GC,
+                                    Zeng ZB. (2020). Unraveling the hexaploid sweetpotato inheritance using ultra-dense
+                                    multilocus mapping. <em>G3: Genes, Genomes, Genetics</em>, 10(1), 281–292.
+                                    <a href="https://doi.org/10.1534/g3.119.400620">doi:10.1534/g3.119.400620</a>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="pub-year" aria-hidden="true">2019</span>
+                                <div class="pub-cite">
+                                    <strong>Mollinari M</strong>, Garcia AAF. (2019). Linkage analysis and haplotype phasing
+                                    in experimental autopolyploid populations with high ploidy level using hidden Markov
+                                    models. <em>G3: Genes, Genomes, Genetics</em>, 9(10), 3297–3314.
+                                    <a href="https://doi.org/10.1534/g3.119.400378">doi:10.1534/g3.119.400378</a>
+                                </div>
+                            </li>
+                        </ol>
+                        <p class="more-link">
+                            <a href="https://scholar.google.com/citations?user=oUaRf4oAAAAJ&amp;hl=en">Full publication
+                                list on Google Scholar</a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- About / Experience -->
+                <section id="about" class="section" aria-labelledby="about-title">
+                    <div class="wrap">
+                        <header class="section-head">
+                            <h2 id="about-title">About</h2>
+                        </header>
+                        <div class="about-grid">
+                            <div class="about-bio">
+                                <p>I am a quantitative geneticist trained in plant genetics and breeding. My doctoral
+                                    work at the University of São Paulo developed models for building genetic maps in
+                                    autopolyploids, with applications in sugarcane. Since then I have focused on
+                                    algorithms for genomic analysis in complex family structures, especially outcrossing
+                                    diploid and polyploid crops.</p>
+                                <p>At North Carolina State University I led research on statistical methods and
+                                    computational algorithms for diploid and polyploid populations, created MAPpoly and
+                                    MAPpoly2, and worked with research groups and breeding programs in sweetpotato,
+                                    potato, blackberry, forage crops, and other species, combining statistical models
+                                    with R and C++ software.</p>
+                                <p>Since October 2025 I have worked at AbacusBio on quantitative genetics and biometrics
+                                    for commercial breeding applications across horticultural crops, forest trees, and
+                                    livestock.</p>
+                                <h3 class="sub">Areas of focus</h3>
+                                <ul class="tags-inline">
+                                    <li>Statistical &amp; quantitative genetics</li>
+                                    <li>Genomic prediction &amp; mixed models</li>
+                                    <li>Linkage analysis &amp; haplotype phasing</li>
+                                    <li>QTL mapping</li>
+                                    <li>Polyploid genetics</li>
+                                    <li>R &amp; C++ package development</li>
+                                </ul>
+                                <h3 class="sub">Research leadership and service</h3>
+                                <ul class="plain">
+                                    <li>At NC State, project director on some externally funded research projects and
+                                        co-investigator on others, with support from USDA-NIFA, USDA-SCRI, CGIAR, and
+                                        other organizations. Across these projects I coordinated methodological
+                                        development, software implementation, and scientific collaborations.</li>
+                                    <li>Graduate student advisor and committee member at NC State, and mentor to
+                                        graduate students and researchers.</li>
+                                    <li>Peer reviewer for <em>Genetics</em>, <em>G3</em>, <em>Nature Communications</em>,
+                                        <em>Bioinformatics</em>, and other scientific journals.</li>
+                                    <li>Member, National Association for Plant Breeding (NAPB).</li>
+                                </ul>
+                            </div>
+                            <div class="about-cv">
+                                <h3 class="sub" id="experience">Experience</h3>
+                                <ol class="timeline">
+                                    <li>
+                                        <p class="t-role">Quantitative Geneticist / Consultant</p>
+                                        <p class="t-org">AbacusBio · October 2025–present</p>
+                                    </li>
+                                    <li>
+                                        <p class="t-role">Research Assistant Professor</p>
+                                        <p class="t-org">Bioinformatics Research Center &amp; Department of Horticultural
+                                            Science, North Carolina State University · 2021–October 2025</p>
+                                        <p class="t-note">Earlier at NC State: Senior Research Assistant (2018–2021) and
+                                            Postdoctoral Fellow (2016–2017)</p>
+                                    </li>
+                                    <li>
+                                        <p class="t-role">Postdoctoral Fellow</p>
+                                        <p class="t-org">Department of Genetics, ESALQ, University of São Paulo · 2012–2015</p>
+                                        <p class="t-note">Visiting Scholar, Department of Statistics, Purdue University (2014–2015)</p>
+                                    </li>
+                                    <li>
+                                        <p class="t-role">Research Intern, eScience Group</p>
+                                        <p class="t-org">Microsoft Research · 2010</p>
+                                    </li>
+                                </ol>
+                                <h3 class="sub">Education</h3>
+                                <ul class="plain">
+                                    <li>PhD, Plant Genetics and Breeding, ESALQ, University of São Paulo (2012)</li>
+                                    <li>MSc, Plant Genetics and Breeding, ESALQ, University of São Paulo (2008)</li>
+                                    <li>BSc, Agronomic Engineering, ESALQ, University of São Paulo (2005)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Secondary resources -->
+                <section id="teaching" class="section" aria-labelledby="resources-title">
+                    <div class="wrap">
+                        <header class="section-head">
+                            <h2 id="resources-title">Talks, workshops &amp; resources</h2>
+                            <p>Slides from talks, workshops, and lectures (PDF).</p>
+                        </header>
+                        <ul class="resource-list">
+                            <li><a href="doc/Updates-Introducing_MAPpoly2-and_updates_QTLpoly-2024-workshop.pdf">Introducing
+                                    MAPpoly2 and updates to QTLpoly</a> <span class="meta">2024 workshop · 3.0 MB</span></li>
+                            <li><a href="doc/Introduction_to_MAPpoly.pdf">Introduction to MAPpoly</a> <span class="meta">Training
+                                    session · 5.5 MB</span></li>
+                            <li><a href="doc/BI_Cornell_Workshop.pdf">Theoretical and practical aspects of linkage
+                                    analysis</a> <span class="meta">Breeding Insight workshop, Cornell · 17.7 MB</span></li>
+                            <li><a href="doc/Merging_maps_from_multiple_populations.pdf">Merging maps from multiple
+                                    populations</a> <span class="meta">Talk · 6.0 MB</span></li>
+                            <li><a href="doc/Genomic_Challenges_in_Polyploid_Crops.pdf">Genomic challenges in polyploid
+                                    crops</a> <span class="meta">Talk · 5.0 MB</span></li>
+                            <li><a href="doc/Universidade_Federal_de_Goias_Polyploid_Genetics_Lecture.pdf">Genetic mapping
+                                    in polyploids: from genotyping to haplotype reconstruction</a> <span
+                                    class="meta">Lecture, Universidade Federal de Goiás · 13.3 MB</span></li>
+                            <li><a href="doc/HS_703_Importance_of_polyploidy_inheritance_patterns_and_manipulation.pdf">Polyploidy:
+                                    importance, inheritance patterns, and manipulation</a> <span class="meta">HS 703
+                                    lecture · 5.4 MB</span></li>
+                            <li><a href="doc/The_Sweetpotato_Genome.pdf">The sweetpotato genome</a> <span class="meta">Talk ·
+                                    6.5 MB</span></li>
+                        </ul>
+
+                        <h3 class="sub" id="misc-scripts">Scripts and guides</h3>
+                        <ul class="resource-list">
+                            <li><a href="https://github.com/mmollina/Cpp_and_R">Integrating C++ with R using Rcpp</a>
+                                <span class="meta">An older but still useful guide with examples and performance comparisons</span></li>
+                            <li><a href="https://github.com/mmollina/MAPpoly_vignettes/tree/master/misc_scripts">Miscellaneous
+                                    analysis scripts</a> <span class="meta">GitHub</span></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Contact -->
+                <section id="contact" class="section contact" aria-labelledby="contact-title">
+                    <div class="wrap">
+                        <div class="contact-panel">
+                            <h2 id="contact-title">Contact</h2>
+                            <p class="contact-lede">I welcome conversations about quantitative genetics, plant breeding,
+                                and breeding analytics, whether you work in a breeding program or company, are a
+                                researcher interested in collaborating, or use one of my software packages.</p>
+                            <dl class="contact-list">
+                                <div class="contact-email">
+                                    <dt>Email</dt>
+                                    <dd>
+                                        <a href="mailto:marcelo@marcelomollinari.com">marcelo@<wbr>marcelomollinari.com</a>
+                                        <button class="copy-btn" type="button" hidden
+                                            data-copy="marcelo@marcelomollinari.com">Copy</button>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>LinkedIn</dt>
+                                    <dd><a rel="me" href="https://www.linkedin.com/in/mmollina">linkedin.com/in/mmollina</a></dd>
+                                </div>
+                                <div>
+                                    <dt>GitHub</dt>
+                                    <dd><a rel="me" href="https://github.com/mmollina">github.com/mmollina</a></dd>
+                                </div>
+                                <div>
+                                    <dt>Google Scholar</dt>
+                                    <dd><a rel="me" href="https://scholar.google.com/citations?user=oUaRf4oAAAAJ&amp;hl=en">Scholar profile</a></dd>
+                                </div>
+                            </dl>
+                            <p class="minor">For software questions or bug reports, the issue tracker in each package's
+                                repository is usually the quickest route.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <div class="wrap">
+                    <p>© Marcelo Mollinari</p>
+                    <p><a href="#top">Back to top</a></p>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>
